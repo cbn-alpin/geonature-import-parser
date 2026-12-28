@@ -226,7 +226,6 @@ def check_sciname_code(row, scinames_codes, reader, reports):
     if row["cd_nom"] is not None and row["cd_nom"] != Config.get("null_value_string"):
         exists = str(row["cd_nom"]) in scinames_codes
     if not exists:
-        reports["lines_removed_total"] += 1
         report_value = get_report_field_value(row, reader)
         (reports["sciname_removed_lines"].setdefault(str(row["cd_nom"]), []).append(report_value))
     return exists
@@ -240,7 +239,6 @@ def check_dates(row, reader, reports):
         if row["date_max"] is None or row["date_max"] == Config.get("null_value_string"):
             is_ok = False
         if not is_ok:
-            reports["lines_removed_total"] += 1
             report_value = get_report_field_value(row, reader)
             reports["date_missing_removed_lines"].append(report_value)
     return is_ok
@@ -265,7 +263,6 @@ def check_date_min_in_future(row, reader, reports):
             is_ok = False
 
         if not is_ok:
-            reports["lines_removed_total"] += 1
             report_value = get_report_field_value(row, reader)
             reports["date_min_in_future_removed_lines"].append(report_value)
     return is_ok
@@ -280,7 +277,6 @@ def check_date_max_in_future(row, reader, reports):
         if past.date() > present.date():
             is_ok = False
         if not is_ok:
-            reports["lines_removed_total"] += 1
             report_value = get_report_field_value(row, reader)
             reports["date_max_in_future_removed_lines"].append(report_value)
     return is_ok
@@ -292,7 +288,6 @@ def check_date_max_greater_than_min(row, reader, reports):
         if check_dates(row, reader, reports) and row["date_max"] < row["date_min"]:
             is_ok = False
         if not is_ok:
-            reports["lines_removed_total"] += 1
             report_value = get_report_field_value(row, reader)
             reports["date_max_removed_lines"].append(report_value)
     return is_ok

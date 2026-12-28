@@ -93,7 +93,7 @@ from gn2.parser import (
     "-r",
     "--report",
     "report_dir",
-    default=False,
+    type=click.Path(file_okay=False),
     help="Directory where the report file is stored.",
 )
 def parse_file(filename, import_type, actions_config_file, report_dir):
@@ -344,6 +344,8 @@ def parse_file(filename, import_type, actions_config_file, report_dir):
                         # Write in destination file
                         if write_row is True:
                             writer.writerow(row)
+                        else:
+                            reports["lines_removed_total"] += 1
 
                         # Update progressbar
                         # pbar.update(int(reader.line_num))
